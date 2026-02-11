@@ -1,0 +1,18 @@
+{% extends 'patienthome.html' %}
+{% load static %}
+
+{% block content9 %}
+
+<script>
+    alert("Payment Successful!");
+</script>
+<div class="container border shadow border3 mt-5 p-3 w-80 mb-5">
+<p class="text-center mt-5">"Your payment has been successfully processed. A confirmation email with your appointment details has been sent to your registered email address. Kindly check your inbox.
+Please ensure you arrive on time for your appointment.
+We care about your health — thank you for choosing our service."</p>
+<div class="container mt-5 mb-5">
+    <a class="btn btn-warning" href="{% url 'app1:patienthome' %}">
+        Back to Dashboard
+    </a>
+</div>    </div>
+{% endblock %}

@@ -1,0 +1,273 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--  <meta charset="UTF-8" />-->
+<!--  <meta name="viewport" content="width=device-width, initial-scale=1.0" />-->
+<!--  <title>Hospital Chatbot</title>-->
+<!--  <style>-->
+<!--    body { font-family: Arial, sans-serif; background: #f5f5f5; }-->
+<!--    .chatbox {-->
+<!--      width: 300px; height: 400px;-->
+<!--      position: fixed; bottom: 20px; right: 20px;-->
+<!--      background: white; border-radius: 10px;-->
+<!--      box-shadow: 0 0 10px rgba(0,0,0,0.2);-->
+<!--      display: flex; flex-direction: column; overflow: hidden;-->
+<!--    }-->
+<!--    .messages {-->
+<!--      flex: 1; padding: 10px; overflow-y: auto;-->
+<!--    }-->
+<!--    .message { margin: 5px 0; padding: 8px 12px; border-radius: 8px; max-width: 80%; }-->
+<!--    .user { background: #007bff; color: white; align-self: flex-end; }-->
+<!--    .bot { background: #e9ecef; color: #333; align-self: flex-start; }-->
+<!--    .input-box { display: flex; border-top: 1px solid #ddd; }-->
+<!--    input { flex: 1; border: none; padding: 10px; outline: none; }-->
+<!--    button { background: #007bff; color: white; border: none; padding: 10px 15px; cursor: pointer; }-->
+<!--  </style>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--<div class="chatbox">-->
+<!--  <div class="messages" id="chat"></div>-->
+<!--  <div class="input-box">-->
+<!--    <input type="text" id="userInput" placeholder="Ask something..." />-->
+<!--    <button onclick="sendMessage()">Send</button>-->
+<!--  </div>-->
+<!--</div>-->
+
+<!--<script>-->
+<!--  const chat = document.getElementById('chat');-->
+
+<!--  function addMessage(text, sender) {-->
+<!--  const msg = document.createElement('div');-->
+<!--  msg.classList.add('message', sender);-->
+<!--  msg.innerHTML = text;-->
+<!--  chat.appendChild(msg);-->
+<!--  chat.scrollTop = chat.scrollHeight;-->
+<!--}-->
+
+<!--  function sendMessage() {-->
+<!--    const input = document.getElementById('userInput');-->
+<!--    const text = input.value.trim();-->
+<!--    if (!text) return;-->
+<!--    addMessage(text, 'user');-->
+<!--    input.value = '';-->
+<!--    setTimeout(() => botReply(text.toLowerCase()), 500);-->
+<!--  }-->
+
+<!--  function botReply(message) {-->
+<!--    let reply = "I'm not sure I understand. Could you please rephrase?";-->
+<!--    if (message.includes('timing') || message.includes('time')) {-->
+<!--      reply = "Our hospital is open from 8 AM to 8 PM, Monday to Saturday.";-->
+<!--    } else if (message.includes('book') || message.includes('appointment')) {-->
+<!--      reply = "You can book an appointment online through our booking page or call our reception";-->
+<!--    } else if (message.includes('doctor') || message.includes('available')) {-->
+<!--reply = `You can view all our doctors here: <a href="{% url 'patient:department' %}" target="_blank" style="color:#007bff;text-decoration:underline;">View Doctor List</a>`;-->
+<!--  } else if (message.includes('location') || message.includes('where')) {-->
+<!--      reply = "We are located at Main Road MG Road,Eranakulam.";-->
+<!--    }-->
+<!--    addMessage(reply, 'bot');-->
+<!--  }-->
+
+<!--  // Initial greeting-->
+<!--  addMessage("👋 Hi! How can I help you today?", 'bot');-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->
+<div class="chatbot-container" id="chatWindow">
+    <div class="chat-header">
+        <span>💬 Hospital Assistant</span>
+        <button class="close-chat" onclick="toggleChat()">×</button>
+    </div>
+
+    <div class="chat-body" id="chatMessages"></div>
+
+    <div class="chat-input-box">
+        <input type="text" id="userInput" placeholder="Type a message..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<!-- Floating Button -->
+<button class="chat-floating-btn" id="chatToggleBtn" onclick="toggleChat()">
+<i class="bi bi-chat"></i></button>
+
+<style>
+/* Floating Chat Button */
+.chat-floating-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: #007bff;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Chat Window */
+.chatbot-container {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 340px;
+    height: 450px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 99999;
+    animation: slideUp 0.3s ease;
+}
+
+/* Slide Animation */
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.chat-header {
+    background: #007bff;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    background: #f5f6fa;
+}
+
+.chat-message {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+}
+
+.user {
+    background: #007bff;
+    color: white;
+    margin-left: auto;
+}
+
+.bot {
+    background: #e0e0e0;
+    color: black;
+}
+
+.chat-input-box {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+.chat-input-box input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+}
+
+.chat-input-box button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.close-chat {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Responsive (Mobile) */
+@media (max-width: 480px) {
+    .chatbot-container {
+        width: 95%;
+        height: 55%;
+        right: 2.5%;
+        bottom: 90px;
+    }
+    .chat-floating-btn {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+</style>
+
+<script>
+function toggleChat() {
+    const chat = document.getElementById("chatWindow");
+    chat.style.display = chat.style.display === "flex" ? "none" : "flex";
+}
+
+function addMessage(text, sender) {
+    const box = document.getElementById("chatMessages");
+    const msg = document.createElement("div");
+    msg.classList.add("chat-message", sender);
+    msg.innerHTML = text;
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+}
+
+function sendMessage() {
+    const input = document.getElementById("userInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+
+    setTimeout(() => botReply(text.toLowerCase()), 500);
+}
+
+function botReply(message) {
+    let reply = "I'm not sure I understand. Can you rephrase?";
+
+    if (message.includes("time") || message.includes("timing")) {
+        reply = "⏱ Our hospital is open 8 AM to 8 PM, Monday–Saturday.";
+    } else if (message.includes("doctor") || message.includes("available")) {
+        reply = `👨‍⚕️ View all doctors here:
+        <a href="{% url 'patient:department' %}" target="_blank">Doctor List</a>`;
+    }else if (
+    message.includes("book") ||
+    message.includes("appointment") ||
+    message.includes("how to book") ||
+    message.includes("booking")
+) {
+    reply = `
+    <div style="padding:10px; border-left:4px solid #007bff; background:#eef4ff; border-radius:8px;">
+        <b>📅 How to Book an Appointment</b><br><br>
+        👉 Step 1: Go to <a href="{% url 'patient:department' %}" target="_blank">Department Page</a> <br>
+        👉 Step 2: Select your preferred doctor <br>
+        👉 Step 3: Click on "Take Appointment" <br><br>
+        If you need help, I can guide you! 😊
+    </div>`;
+}else if (message.includes("location") || message.includes("where")) {
+        reply = "📍 We are located at MG Road, Ernakulam.";
+    }
+
+    addMessage(reply, "bot");
+}
+
+// Initial greeting
+setTimeout(() => addMessage("👋 Hi! I’m your virtual assistant. How can I help you?", "bot"), 500);
+</script>

@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content1 %}
+{% endblock %}
+
+{% block content %}
+<style>
+    body { background-color: #f5f7fa; }
+
+    /* Layout container (Sidebar + Content in one row) */
+    .page-wrapper {
+        display: flex;
+        width: 100%;
+        margin-top: 20px; /* gap below header */
+    }
+
+    /* Sidebar that scrolls with the page */
+    .sidebar {
+        background: #198754;
+        width: 230px;
+        color: white;
+        padding: 20px 10px;
+        border-radius: 8px;
+        height: auto;
+    }
+
+    .sidebar h4 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .sidebar a {
+        color: white;
+        display: block;
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        margin: 5px 0;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+        background: rgba(255,255,255,0.2);
+    }
+
+    /* Main content */
+    .content {
+        flex: 1;              /* take rest of the space */
+        padding: 25px;
+        padding-bottom: 60px; /* avoid footer overlap */
+        margin-left: 20px;    /* gap between sidebar & content */
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+
+    .welcome {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+    }
+</style>
+<!-- START: Layout Wrapper -->
+<div class="page-wrapper">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h4>⚕️ DocPanel</h4>
+
+        <a href="#" class="active"><i class="fa fa-home me-2"></i>Dashboard</a>
+        <a href="#"><i class="fa fa-calendar-check me-2"></i>Appointments</a>
+        <a href="#"><i class="fa fa-users me-2"></i>Patients</a>
+        <a href="#"><i class="fa fa-envelope me-2"></i>Messages</a>
+        <a href="#"><i class="fa fa-bell me-2"></i>Notifications</a>
+        <a href="#"><i class="fa fa-user me-2"></i>Profile</a>
+        <a href="#"><i class="fa fa-sign-out-alt me-2"></i>Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Today's Appointments -->
+        <div class="card p-4 mt-4">
+            <h2><i class="fa fa-bell text-warning me-2"></i>Today's Appointments</h2>
+
+
+<form method="GET" action="">
+<!--    {{departments}}-->
+</br>
+
+    <!-- Department Dropdown -->
+    {% if departments %}
+        <label class="form-label fw-bold">Select Department:</label>
+        <select class="form-select" name="department" onchange="this.form.submit()">
+        <option value="">-- Choose Department --</option>
+        {% for d in departments %}
+            <option value="{{ d.id }}"
+                {% if selected_dept == d.id|stringformat:"s" %}selected{% endif %}>
+                {{ d.department_name }}
+            </option>
+        {% endfor %}
+        </select>
+    {% endif %}
+
+    </br>
+    </br>
+    </br>
+
+    <!-- Doctor Dropdown -->
+    {% if doctors %}
+     <label class="form-label fw-bold">Select Doctor:</label>
+       <select class="form-select" name="doctor" onchange="this.form.submit()">
+            <option value="">-- Choose Doctor --</option>
+
+            {% for doc in doctors %}
+                <option value="{{ doc.id }}"
+                    {% if selected_doctor == doc.id|stringformat:"s" %}selected{% endif %}
+                >
+                    {{ doc.name }}
+                </option>
+            {% endfor %}
+        </select>
+    {% endif %}
+</form>
+
+
+<!-- APPOINTMENTS TABLE -->
+{% if appointments %}
+<div class="mt-4">
+<table class="table table-bordered border-danger border-4">
+    <tr>
+        <th>Token</th>
+        <th>Patient</th>
+        <th>Timeslot</th>
+        <th>Status</th>
+        <th>Check-In</th>
+    </tr>
+<!--     {{appointments}}-->
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.token_number|default:"--" }}</td>
+        <td>{{ a.patient}}</td>
+        <td>{{ a.timeslot }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+            {% if a.status == "CheckedIn" %}
+                Token {{ a.token_number }}
+            {% else %}
+                <a href="{% url 'app1:admincheckin' a.id %}" class="btn btn-primary btn-sm">Check-In</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+    </div>
+{% endif %}
+
+        </div>
+
+    </div>
+</div>
+<!-- END: Layout Wrapper -->
+
+{% endblock %}
+
+
+
+
+
+
+
+

@@ -1,0 +1,99 @@
+{% extends 'patienthome.html' %}
+{% load static %}
+
+{% block content9 %}
+
+<style>
+    .appointment-container {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        margin-top: 30px;
+        margin-bottom: 40px;
+    }
+
+    .slot-title {
+        margin-top: 40px;
+        font-weight: 600;
+        font-size: 20px;
+    }
+
+    .slot-btn {
+        font-size: 14px;
+    }
+</style>
+
+
+<div class="appointment-container">
+
+    <h4 class="mb-4">
+        Appointment For Doctor:
+        <strong>{{ doctor.name }}</strong>
+    </h4>
+
+    <!-- ========================= -->
+    <!-- DATE DROPDOWN (Select Day) -->
+    <!-- ========================= -->
+    <form method="get" class="mb-4">
+        <label class="fw-bold"><strong>Select Date:</strong></label>
+
+        <select name="date" class="form-select w-auto d-inline-block ms-2" onchange="this.form.submit()">
+            {% for s in schedules %}
+                <option value="{{ s.date|date:'Y-m-d' }}"
+                        {% if s.date|date:'Y-m-d' == selected_date %}selected{% endif %}>
+                    {{ s.date }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+
+    <hr>
+
+    <!-- ========================= -->
+    <!-- TIME SLOTS SECTION -->
+    <!-- ========================= -->
+    <h4 class="slot-title">
+        Choose a Time Slot for <strong>{{ selected_date }}</strong>
+    </h4>
+
+    <div class="row mt-3">
+
+        {% for slot in all_slots %}
+
+            {% if slot in booked_slots %}
+                <!-- BOOKED SLOT -->
+                <div class="col-3 mb-3">
+                    <button class="btn btn-danger w-100 slot-btn" disabled>
+                        {{ slot|time:"h:i A" }}
+                    </button>
+                </div>
+
+            {% else %}
+                <!-- AVAILABLE SLOT -->
+                <div class="col-3 mb-3">
+                    <form method="POST" action="{% url 'appointment:confirm_appointment' %}">
+                        {% csrf_token %}
+
+                        <input type="hidden" name="doctor_id" value="{{ doctor.id }}">
+                        <input type="hidden" name="date" value="{{ selected_date }}">
+                        <input type="hidden" name="timeslot" value="{{ slot|time:'H:i:s' }}">
+
+                        <button class="btn btn-success w-100 slot-btn">
+                            {{ slot|time:"h:i A" }}
+                        </button>
+                    </form>
+                </div>
+
+            {% endif %}
+
+        {% endfor %}
+    </div>
+
+    {% if all_slots|length == 0 %}
+        <p class="text-muted mt-3">No slots available for this date.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content1 %}
+{% endblock %}
+
+{% block content %}
+ <!-- offers_area_start -->
+    <div class="our_department_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="section_title text-center mb-55">
+                        <h3>Doctors in Department</h3>
+                        <p>Esteem spirit temper too say adieus who direct esteem. <br>
+                            It esteems luckily or picture placing drawing. </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5">
+                    {% for i in doctors %}
+                <div class="col-xl-4 col-md-6 col-lg-4">
+                    <div class="single_department">
+                        <div class="department_thumb">
+                            <img src="{{i.doc_image.url}}" style="height:250px; width:350px;">
+                        </div>
+                        <div class="department_content text-center">
+                            <h3 ><a href="#">{{i.name}}</a></h3>
+                            <h6>{{i.department.department_name}}</h6>
+<a href="{% url 'appointment:appointmentbooking' i.id %}" class="btn btn-outline-success">
+    Booking Appointment
+</a>
+                        </div>
+                    </div>
+                </div>
+                        {% endfor %}
+
+            </div>
+        </div>
+    </div>
+    <!-- offers_area_end -->
+
+{% endblock %}

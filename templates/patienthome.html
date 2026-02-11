@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<style>
+    body { background-color: #f5f7fa; }
+
+    /* Sidebar + Content wrapper */
+    .page-wrapper {
+        display: flex;
+        width: 100%;
+        min-height: 600px;
+        margin-top: 20px;
+        margin-bottom: 40px; /* gives footer breathing room */
+    }
+
+    /* Sidebar */
+    .sidebar {
+        background: #007bff;
+        width: 230px;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        height: fit-content;
+    }
+
+    .sidebar a {
+        color: white;
+        display: block;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        margin: 8px 0;
+        font-size: 15px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+        background: rgba(255,255,255,0.18);
+    }
+
+    /* Main content area */
+    .content-area {
+        flex: 1;
+        padding-left: 25px;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .welcome {
+        font-size: 22px;
+        font-weight: 600;
+    }
+</style>
+
+<!-- ========================= -->
+<!-- PAGE STRUCTURE (Sidebar + Main Content) -->
+<!-- ========================= -->
+<div class="page-wrapper">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <h4 class="text-center mb-4">🏥 MyHealth</h4>
+
+        <a href="#" class="active"><i class="fa fa-home me-2"></i>Dashboard</a>
+        <a href="#"><i class="fa fa-calendar-check me-2"></i>Appointments</a>
+        <a href="#"><i class="fa fa-user-md me-2"></i>Doctors</a>
+        <a href="#"><i class="fa fa-bell me-2"></i>Notifications</a>
+        <a href="#"><i class="fa fa-user me-2"></i>Profile</a>
+        <a href="#"><i class="fa fa-sign-out-alt me-2"></i>Logout</a>
+    </div>
+{{ now_calling }}
+    <!-- MAIN CONTENT AREA -->
+    <div class="content-area">
+
+        {% block content9 %}
+        <!-- Welcome -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="welcome">
+                👋 Welcome back, <strong>{{ request.user }}</strong>
+            </div>
+        </div>
+
+        <!-- UPCOMING APPOINTMENTS -->
+        <div class="row g-4">
+            {% for i in data %}
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h5><i class="fa fa-calendar-day text-primary me-2"></i>Upcoming Appointment</h5>
+
+                    <p class="text-muted mt-2 mb-1">{{ i.doctor.name }}</p>
+                    <p><strong>{{ i.date }}</strong></p>
+
+                    <a href="#" class="btn btn-outline-primary btn-sm">
+                        View Details
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+<!--{% if no_appointment %}-->
+<!--<h3>You have no appointment today.</h3>-->
+<!--{% else %}-->
+
+<!--{% if completed %}-->
+<!--<div class="card p-4 text-center">-->
+
+<!--    <h3 class="text-success">Consultation Completed ✔</h3>-->
+<!--    <p>Your consultation with <b>{{ my_appointment.doctor }}</b> is finished.</p>-->
+
+
+
+<!--    <p>Thank you for visiting. Wishing you good health.</p>-->
+
+<!--</div>-->
+<!--{% else %}-->
+<!--        <div class="card p-4">-->
+
+<!--    <h3>Your Token:-->
+<!--        <span class="badge bg-primary">{{ my_appointment.token_number }}</span>-->
+<!--    </h3>-->
+
+<!--    <h4>Now Calling:-->
+<!--        {% if now_calling %}-->
+<!--            <span class="badge bg-success">{{ now_calling.token_number }}</span>-->
+<!--        {% else %}-->
+<!--            <span class="badge bg-secondary">Not started</span>-->
+<!--        {% endif %}-->
+<!--    </h4>-->
+
+<!--    <h5>People Ahead of You:-->
+<!--        <span class="badge bg-warning">{{ ahead }}</span>-->
+<!--    </h5>-->
+
+<!--    <hr>-->
+
+<!--    <h4>Queue</h4>-->
+<!--    <table class="table">-->
+<!--        <tr>-->
+<!--            <th>Token</th>-->
+<!--            <th>Status</th>-->
+<!--        </tr>-->
+
+<!--        {% for a in queue %}-->
+<!--        <tr {% if a.token_number == my_appointment.token_number %}-->
+<!--                style="background:#d1e7dd;font-weight:bold;"-->
+<!--            {% endif %}-->
+<!--        >-->
+<!--            <td>{{ a.token_number }}</td>-->
+<!--            <td>{{ a.consultation_status }}</td>-->
+<!--        </tr>-->
+<!--        {% endfor %}-->
+<!--    </table>-->
+
+<!--</div>-->
+<!--{% endif %}-->
+<!--{% endif %}-->
+
+{% for appt in appointment_data %}
+
+    <div class="card p-4 mt-4 w-80">
+
+        <h4>Doctor: {{ appt.appointment.doctor }}</h4>
+        <h5>Date: {{ appt.appointment.date }}</h5>
+
+        {% if item.waiting_checkin %}
+ <div class="card p-4 mt-4 w-80">
+    <h4>Doctor: {{ appt.appointment.doctor }}</h4>
+    <p>Your check-in is not completed yet.</p>
+    <span class="badge bg-secondary">Waiting for Check-in</span>
+</div>
+{% endif %}
+
+        {% if appt.completed %}
+            <div class="text-success fw-bold">
+                Consultation Completed ✔
+            </div>
+        {% else %}
+
+            <h4>Your Token: <span class="badge bg-primary">
+                {{ appt.appointment.token_number }}
+            </span></h4>
+
+            <h4>Now Calling:
+                {% if appt.now_calling %}
+                <span class="badge bg-success">{{ appt.now_calling.token_number }}</span>
+                {% else %}
+                <span class="badge bg-secondary">Not started</span>
+                {% endif %}
+            </h4>
+
+            <h5>People Ahead:
+                <span class="badge bg-warning">{{ appt.ahead }}</span>
+            </h5>
+
+            <table class="table mt-3 w-80">
+                <tr><th>Token</th><th>Status</th></tr>
+
+                {% for q in appt.queue %}
+                <tr
+                  {% if q.token_number == appt.appointment.token_number %}
+                     style="background:#d1e7dd;font-weight:bold;"
+                  {% endif %}
+                >
+                    <td>{{ q.token_number }}</td>
+                    <td>{{ q.consultation_status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+        {% endif %}
+
+    </div>
+
+{% endfor %}
+
+
+
+        {% endblock %}
+
+    </div> <!-- END content-area -->
+
+</div> <!-- END page-wrapper -->
+
+{% endblock %}
+
